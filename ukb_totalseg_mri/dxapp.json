@@ -1,0 +1,49 @@
+{
+  "name": "ukb_totalseg_mri",
+  "title": "TotalSegmentator for UKB MRI (Batch Mode)",
+  "summary": "Process multiple UKB MRI zip files in a single node to save overhead.",
+  "dxapi": "1.0.0",
+  "version": "1.1.0",
+  "inputSpec": [
+    {
+      "name": "mri_zips",
+      "label": "Array of UKB MRI ZIP Archives",
+      "class": "array:file",
+      "optional": false,
+      "help": "A list of UKB bulk MRI zip files"
+    }
+  ],
+  "outputSpec": [
+    {
+      "name": "seg_results",
+      "class": "array:file",
+      "help": "Array of Tar.gz archives containing the segmentation masks"
+    }
+  ],
+  "runSpec": {
+    "timeoutPolicy": {
+      "*": {
+        "hours": 12
+      }
+    },
+    "interpreter": "python3",
+    "file": "src/ukb_totalseg_mri.py",
+    "distribution": "Ubuntu",
+    "release": "24.04",
+    "version": "0",
+    "systemRequirements": {
+      "*": {
+        "instanceType": "mem2_ssd1_v2_x8" 
+      }
+    },
+    "execDepends": [
+      {"name": "unzip"},
+      {"name": "dcm2niix"}
+    ]
+  },
+  "access": {
+    "network": [
+      "*"
+    ]
+  }
+}
